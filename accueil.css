@@ -19,3 +19,94 @@
 .pred{height:70px;border-radius:10px;background:var(--fa-img-temp) center/cover}
 .pred:nth-child(2){background-image:var(--fa-img-temp)}
 .pred:nth-child(3){background-image:var(--fa-img-temp)}
+
+
+/* ==================================================
+   LOTW — INFOBULLES DES ICONES
+================================================== */
+
+#lotw-accueil [data-lotw-tooltip] {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Infobulle */
+
+#lotw-accueil [data-lotw-tooltip]::after {
+    content: attr(data-lotw-tooltip);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+
+    background: #343E34;
+    border: 1px solid #92AD8C;
+    border-radius: 5px;
+    padding: 7px 12px;
+
+    color: #C5D3AE;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 9999;
+
+    transition: opacity .2s ease, transform .2s ease,
+                visibility .2s ease;
+}
+
+/* Petite flèche */
+
+#lotw-accueil [data-lotw-tooltip]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    width: 9px;
+    height: 9px;
+
+    background: #343E34;
+    border-right: 1px solid #92AD8C;
+    border-bottom: 1px solid #92AD8C;
+
+    transform: translateX(-50%) translateY(4px)
+               rotate(45deg);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 10000;
+
+    transition: opacity .2s ease, transform .2s ease,
+                visibility .2s ease;
+}
+
+/* Apparition au survol */
+
+#lotw-accueil [data-lotw-tooltip]:hover,
+#lotw-accueil [data-lotw-tooltip]:focus-visible {
+    z-index: 100;
+}
+
+#lotw-accueil [data-lotw-tooltip]:hover::after,
+#lotw-accueil [data-lotw-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+#lotw-accueil [data-lotw-tooltip]:hover::before,
+#lotw-accueil [data-lotw-tooltip]:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) rotate(45deg);
+}
